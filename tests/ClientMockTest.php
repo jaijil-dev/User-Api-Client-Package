@@ -12,10 +12,18 @@ use UserApiClient\DTO\UserListDTO;
 use UserApiClient\Exceptions\ValidationException;
 use UserApiClient\Exceptions\ApiRequestException;
 
+/**
+ * ClientMockTest
+ */
 final class ClientMockTest extends TestCase
 {
     private Client $client;
-
+    
+    /**
+     * setUp
+     *
+     * @return void
+     */
     protected function setUp(): void
     {
         // Prepare mock responses
@@ -66,7 +74,12 @@ final class ClientMockTest extends TestCase
         $prop->setAccessible(true);
         $prop->setValue($this->client, $guzzle);
     }
-
+    
+    /**
+     * testGetUserReturnsUserDTO
+     *
+     * @return void
+     */
     public function testGetUserReturnsUserDTO(): void
     {
         $user = $this->client->getUser(2);
@@ -74,7 +87,12 @@ final class ClientMockTest extends TestCase
         $this->assertEquals(2, $user->id);
         $this->assertEquals('Janet', $user->firstName);
     }
-
+    
+    /**
+     * testListUsersReturnsUserListDTO
+     *
+     * @return void
+     */
     public function testListUsersReturnsUserListDTO(): void
     {
         $list = $this->client->listUsers(1);
@@ -83,7 +101,12 @@ final class ClientMockTest extends TestCase
         $this->assertCount(1, $list->users);
         $this->assertInstanceOf(UserDTO::class, $list->users[0]);
     }
-
+    
+    /**
+     * testCreateUserReturnsUserDTO
+     *
+     * @return void
+     */
     public function testCreateUserReturnsUserDTO(): void
     {
         $user = $this->client->createUser('Test', 'Engineer');
@@ -92,7 +115,12 @@ final class ClientMockTest extends TestCase
         $this->assertEquals('Engineer', $user->lastName);
         $this->assertEquals(123, $user->id);
     }
-
+    
+    /**
+     * testValidationException
+     *
+     * @return void
+     */
     public function testValidationException(): void
     {
         $this->expectException(ValidationException::class);

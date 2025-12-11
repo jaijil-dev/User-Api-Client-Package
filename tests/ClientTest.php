@@ -7,10 +7,18 @@ use UserApiClient\DTO\UserDTO;
 use UserApiClient\DTO\UserListDTO;
 use UserApiClient\Exceptions\ValidationException;
 
+/**
+ * ClientTest
+ */
 final class ClientTest extends TestCase
 {
     private Client $client;
-
+    
+    /**
+     * setUp
+     *
+     * @return void
+     */
     protected function setUp(): void
     {
         // Create a Guzzle-based client pointing to the dummy API
@@ -22,7 +30,12 @@ final class ClientTest extends TestCase
 
         $this->client = new Client($config);
     }
-
+    
+    /**
+     * testGetUserReturnsUserDTO
+     *
+     * @return void
+     */
     public function testGetUserReturnsUserDTO(): void
     {
         $user = $this->client->getUser(2);
@@ -33,7 +46,12 @@ final class ClientTest extends TestCase
         $this->assertNotEmpty($user->firstName);
         $this->assertNotEmpty($user->lastName);
     }
-
+    
+    /**
+     * testListUsersReturnsUserListDTO
+     *
+     * @return void
+     */
     public function testListUsersReturnsUserListDTO(): void
     {
         $list = $this->client->listUsers(1);
@@ -43,7 +61,12 @@ final class ClientTest extends TestCase
         $this->assertNotEmpty($list->users);
         $this->assertInstanceOf(UserDTO::class, $list->users[0]);
     }
-
+    
+    /**
+     * testCreateUserReturnsUserDTO
+     *
+     * @return void
+     */
     public function testCreateUserReturnsUserDTO(): void
     {
         $user = $this->client->createUser('Test', 'Engineer');
@@ -53,25 +76,45 @@ final class ClientTest extends TestCase
         $this->assertEquals('Engineer', $user->lastName);
         $this->assertStringContainsString('@example.com', $user->email);
     }
-
+    
+    /**
+     * testCreateUserEmptyNameThrowsValidationException
+     *
+     * @return void
+     */
     public function testCreateUserEmptyNameThrowsValidationException(): void
     {
         $this->expectException(ValidationException::class);
         $this->client->createUser('', 'Engineer');
     }
-
+    
+    /**
+     * testCreateUserEmptyJobThrowsValidationException
+     *
+     * @return void
+     */
     public function testCreateUserEmptyJobThrowsValidationException(): void
     {
         $this->expectException(ValidationException::class);
         $this->client->createUser('Test', '');
     }
-
+    
+    /**
+     * testGetUserNonExistentThrowsException
+     *
+     * @return void
+     */
     public function testGetUserNonExistentThrowsException(): void
     {
         $this->expectException(\UserApiClient\Exceptions\ApiRequestException::class);
         $this->client->getUser(99999); // assuming this ID does not exist
     }
-
+    
+    /**
+     * testListUsersInvalidPageDoesNotFail
+     *
+     * @return void
+     */
     public function testListUsersInvalidPageDoesNotFail(): void
     {
         $list = $this->client->listUsers(9999); // likely empty page

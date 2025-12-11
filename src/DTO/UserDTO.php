@@ -1,7 +1,6 @@
 <?php
 namespace UserApiClient\DTO;
 
-
 /**
  * UserDTO
  */
@@ -23,6 +22,7 @@ class UserDTO implements \JsonSerializable
      */
     public function jsonSerialize(): array
     {
+        //serialize user data
         return [
             'id' => $this->id,
             'email' => $this->email,

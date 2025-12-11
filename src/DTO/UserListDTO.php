@@ -1,7 +1,9 @@
 <?php
 namespace UserApiClient\DTO;
 
-
+/**
+ * UserListDTO
+ */
 class UserListDTO implements \JsonSerializable
 {
     /**
@@ -15,7 +17,6 @@ class UserListDTO implements \JsonSerializable
         public readonly int $perPage,
         public readonly array $users
     ) {}
-
     
     /**
      * jsonSerialize
@@ -24,6 +25,7 @@ class UserListDTO implements \JsonSerializable
      */
     public function jsonSerialize(): array
     {
+        //serialize user list data
         return [
             'page' => $this->page,
             'total' => $this->total,
